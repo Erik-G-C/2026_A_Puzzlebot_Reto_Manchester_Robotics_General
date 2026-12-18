@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 7
+names: ['construction', 'forward', 'give_way', 'left_turn', 'right_turn', 'roundabout', 'stop']
+
+roboflow:
+  workspace: <workspace-roboflow>
+  project: recto-2
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/<workspace-roboflow>/recto-2/dataset/1
