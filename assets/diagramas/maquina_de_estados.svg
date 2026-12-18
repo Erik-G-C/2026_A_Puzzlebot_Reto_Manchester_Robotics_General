@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect width="1600" height="980" fill="#ffffff"/>
+<text x="800.0" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1f2937">Máquina de estados de controller_node.py (reconstruida a partir del código)</text>
+<rect x="650" y="395" width="300" height="110" rx="14" fill="#D8F0DA" stroke="#2E8B3E" stroke-width="2"/>
+<text x="800.0" y="434.25" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">forward</text>
+<text x="800.0" y="455.25" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">seguimiento de línea con PD</text>
+<text x="800.0" y="476.25" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">v = 0.09 → 0.08 m/s según |error|</text>
+<rect x="340" y="70" width="920" height="190" rx="16" fill="#F3F7FD" stroke="#2F6DB5" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="360" y="98" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#2F6DB5">Prioridad 3 · velocidad reducida (4.5 s): v = 0.045 → 0.035 m/s</text>
+<rect x="380" y="125" width="360" height="100" rx="14" fill="#D7E7F8" stroke="#2F6DB5" stroke-width="2"/>
+<text x="560.0" y="170.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">give_way · construction · roundabout</text>
+<text x="560.0" y="189.7" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">(señales viales)</text>
+<rect x="860" y="125" width="360" height="100" rx="14" fill="#D7E7F8" stroke="#2F6DB5" stroke-width="2"/>
+<text x="1040.0" y="170.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">amarillo</text>
+<text x="1040.0" y="189.7" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">(semáforo)</text>
+<line x1="690" y1="395" x2="590" y2="227" stroke="#374151" stroke-width="2.2" marker-end="url(#ar)"/>
+<rect x="418.56" y="318" width="105.44" height="66.4" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="520" y="330.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#111827">señal =</text>
+<text x="520" y="345.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#111827">give_way /</text>
+<text x="520" y="361.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#111827">construction /</text>
+<text x="520" y="376.8" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#111827">roundabout</text>
+<line x1="735" y1="395" x2="635" y2="227" stroke="#9CA3AF" stroke-width="2.2" marker-end="url(#ar)" stroke-dasharray="6 4"/>
+<rect x="741" y="318" width="70.63999999999999" height="19.6" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="745" y="330.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#111827">t &gt; 4.5 s</text>
+<line x1="880" y1="395" x2="990" y2="227" stroke="#374151" stroke-width="2.2" marker-end="url(#ar)"/>
+<rect x="808.76" y="338" width="140.23999999999998" height="19.6" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="945" y="350.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#111827">semáforo = amarillo</text>
+<line x1="920" y1="395" x2="1030" y2="227" stroke="#9CA3AF" stroke-width="2.2" marker-end="url(#ar)" stroke-dasharray="6 4"/>
+<rect x="996" y="318" width="70.63999999999999" height="19.6" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="1000" y="330.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#111827">t &gt; 4.5 s</text>
+<rect x="50" y="320" width="380" height="330" rx="16" fill="#FDF3F3" stroke="#B22222" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="66" y="348" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#B22222">Prioridad 1 · detención total</text>
+<text x="66" y="368" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#B22222">v = 0, ω = 0</text>
+<rect x="80" y="385" width="320" height="100" rx="14" fill="#F8D0D0" stroke="#B22222" stroke-width="2"/>
+<text x="240.0" y="420.29999999999995" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">stop</text>
+<text x="240.0" y="439.9" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">se libera solo cuando YOLO deja</text>
+<text x="240.0" y="459.49999999999994" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">de reportar la señal (&quot;ninguna&quot;)</text>
+<rect x="80" y="520" width="320" height="100" rx="14" fill="#F8D0D0" stroke="#B22222" stroke-width="2"/>
+<text x="240.0" y="565.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">rojo</text>
+<text x="240.0" y="584.7" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">se libera solo con luz verde</text>
+<line x1="650" y1="415" x2="402" y2="415" stroke="#374151" stroke-width="2.2" marker-end="url(#ar)"/>
+<rect x="480.24" y="393" width="91.52" height="19.6" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="526" y="405.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">señal = stop</text>
+<line x1="402" y1="450" x2="650" y2="450" stroke="#9CA3AF" stroke-width="2.2" marker-end="url(#ar)" stroke-dasharray="6 4"/>
+<rect x="469.8" y="458" width="112.39999999999999" height="19.6" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="526" y="470.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">señal = ninguna</text>
+<line x1="650" y1="485" x2="402" y2="555" stroke="#374151" stroke-width="2.2" marker-end="url(#ar)"/>
+<rect x="483.8" y="520" width="112.39999999999999" height="19.6" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="540" y="532.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">semáforo = rojo</text>
+<line x1="402" y1="590" x2="650" y2="505" stroke="#9CA3AF" stroke-width="2.2" marker-end="url(#ar)" stroke-dasharray="6 4"/>
+<rect x="495.32" y="590" width="119.35999999999999" height="19.6" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="555" y="602.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">semáforo = verde</text>
+<rect x="1170" y="320" width="380" height="330" rx="16" fill="#FFF8EE" stroke="#C26A00" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1186" y="348" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#C26A00">Prioridad 2 · giro forzado</text>
+<text x="1186" y="368" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#C26A00">lazo abierto durante 2.65 s</text>
+<rect x="1200" y="385" width="320" height="100" rx="14" fill="#FFE2C2" stroke="#C26A00" stroke-width="2"/>
+<text x="1360.0" y="430.09999999999997" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">right_turn</text>
+<text x="1360.0" y="449.7" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">error simulado = +1.45</text>
+<rect x="1200" y="520" width="320" height="100" rx="14" fill="#FFE2C2" stroke="#C26A00" stroke-width="2"/>
+<text x="1360.0" y="565.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">left_turn</text>
+<text x="1360.0" y="584.7" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">error simulado = −1.45</text>
+<line x1="950" y1="415" x2="1198" y2="415" stroke="#374151" stroke-width="2.2" marker-end="url(#ar)"/>
+<rect x="1007.36" y="393" width="133.27999999999997" height="19.6" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="1074" y="405.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">señal = right_turn</text>
+<line x1="1198" y1="450" x2="950" y2="450" stroke="#9CA3AF" stroke-width="2.2" marker-end="url(#ar)" stroke-dasharray="6 4"/>
+<rect x="1035.2" y="458" width="77.6" height="19.6" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="1074" y="470.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">t &gt; 2.65 s</text>
+<line x1="950" y1="485" x2="1198" y2="555" stroke="#374151" stroke-width="2.2" marker-end="url(#ar)"/>
+<rect x="996.84" y="520" width="126.32" height="19.6" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="1060" y="532.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">señal = left_turn</text>
+<line x1="1198" y1="590" x2="950" y2="505" stroke="#9CA3AF" stroke-width="2.2" marker-end="url(#ar)" stroke-dasharray="6 4"/>
+<rect x="1056.2" y="590" width="77.6" height="19.6" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="1095" y="602.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">t &gt; 2.65 s</text>
+<text x="60" y="700" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111827">Lectura del diagrama</text>
+<text x="60" y="730" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#374151">• Línea continua: transición que sale de forward; línea punteada: regreso a forward.</text>
+<text x="60" y="758" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#374151">• Mientras hay una maniobra temporizada activa (giro de 2.65 s o tramo lento de 4.5 s), una señal vial nueva se ignora.</text>
+<text x="60" y="786" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#374151">• El semáforo en rojo solo se ignora durante un giro forzado; sí interrumpe un tramo lento y pasa a «rojo».</text>
+<text x="60" y="814" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#374151">• Con «stop» o «rojo» activos se descartan las demás señales viales. «rojo» solo termina con «verde»; «stop», cuando la señal deja de detectarse.</text>
+<text x="60" y="842" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#374151">• La clase «forward» (Ahead Only) no cambia nada: el estado de marcha normal ya es forward.</text>
+<text x="60" y="870" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#374151">• Los giros solo avanzan si siguen llegando mensajes de /line_error: el fin del giro se evalúa dentro de ese callback.</text>
+</svg>

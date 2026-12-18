@@ -1,0 +1,35 @@
+digraph fsm {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=22, labelloc=t, pad=0.4, nodesep=0.7, ranksep=0.95, bgcolor="white",
+         label="Máquina de estados de controller_node.py (reconstruida a partir del código)"];
+  node [fontname="DejaVu Sans", fontsize=13, shape=box, style="rounded,filled", penwidth=1.5, margin="0.25,0.16"];
+  edge [fontname="DejaVu Sans", fontsize=11, penwidth=1.4];
+
+  fwd [label="forward\nseguimiento de línea con PD\nv = 0.09 → 0.08 m/s según |error|", fillcolor="#D8F0DA", color="#2E8B3E"];
+
+  subgraph cluster_p1 { label="Prioridad 1 · detención total (v = 0, ω = 0)"; fontsize=13; style="rounded,dashed"; color="#B22222";
+    stop [label="stop\nse libera cuando YOLO deja de\nreportar la señal (\"ninguna\")", fillcolor="#F8D0D0", color="#B22222"];
+    rojo [label="rojo\nse libera solo con luz verde", fillcolor="#F8D0D0", color="#B22222"];
+  }
+  subgraph cluster_p2 { label="Prioridad 2 · giro forzado en lazo abierto (2.65 s)"; fontsize=13; style="rounded,dashed"; color="#C26A00";
+    lt [label="left_turn\nerror simulado = −1.45", fillcolor="#FFE2C2", color="#C26A00"];
+    rt [label="right_turn\nerror simulado = +1.45", fillcolor="#FFE2C2", color="#C26A00"];
+  }
+  subgraph cluster_p3 { label="Prioridad 3 · velocidad reducida (4.5 s, v = 0.045 → 0.035 m/s)"; fontsize=13; style="rounded,dashed"; color="#2F6DB5";
+    slow [label="give_way · construction · roundabout", fillcolor="#D7E7F8", color="#2F6DB5"];
+    amar [label="amarillo (semáforo)", fillcolor="#D7E7F8", color="#2F6DB5"];
+  }
+
+  fwd -> stop [label="señal = stop"];
+  stop -> fwd [label="señal = ninguna"];
+  fwd -> rojo [label="semáforo = rojo\n(se ignora durante un giro forzado)"];
+  rojo -> fwd [label="semáforo = verde"];
+  fwd -> lt [label="señal = left_turn"];
+  fwd -> rt [label="señal = right_turn"];
+  lt -> fwd [label="t > 2.65 s"];
+  rt -> fwd [label="t > 2.65 s"];
+  fwd -> slow [label="señal = give_way /\nconstruction / roundabout"];
+  fwd -> amar [label="semáforo = amarillo"];
+  slow -> fwd [label="t > 4.5 s"];
+  amar -> fwd [label="t > 4.5 s"];
+  amar -> rojo [label="semáforo = rojo", style=dashed];
+}

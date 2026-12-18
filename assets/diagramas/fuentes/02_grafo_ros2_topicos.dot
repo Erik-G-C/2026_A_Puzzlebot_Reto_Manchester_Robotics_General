@@ -1,0 +1,37 @@
+digraph ros2 {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=22, labelloc=t, pad=0.4, nodesep=0.3, ranksep=0.55, bgcolor="white",
+         label="Grafo ROS 2: nodos (elipses) y tópicos (rectángulos) con tipo y QoS observados en el código"];
+  node [fontname="DejaVu Sans", fontsize=12, penwidth=1.3];
+  edge [fontname="DejaVu Sans", fontsize=10, penwidth=1.3, arrowsize=0.8];
+
+  // nodos
+  cam [label="(nodo de cámara\ndel stack del Puzzlebot)\nno incluido en el repo", shape=ellipse, style="dashed"];
+  vis [label="vision_node\nline_detecto.py\n(Jetson)", shape=ellipse, style=filled, fillcolor="#CFE3F7"];
+  ctl [label="controller_node\ncontroller_node.py\n(Jetson)", shape=ellipse, style=filled, fillcolor="#FFE2C2"];
+  ys  [label="yolo_semaforo_node\n(PC)", shape=ellipse, style=filled, fillcolor="#CDEFCF"];
+  yp  [label="yolo_pc_node\n(PC)", shape=ellipse, style=filled, fillcolor="#CDEFCF"];
+  drv [label="(puente a Hackerboard\ndel stack del Puzzlebot)\nno incluido en el repo", shape=ellipse, style="dashed"];
+
+  // tópicos
+  raw  [label="/video_source/raw\nsensor_msgs/Image\nQoS: sensor_data (suscripción)", shape=box, style="filled", fillcolor="#F5F5F5"];
+  err  [label="/line_error\nstd_msgs/Float32\npub: depth 10 · sub: BEST_EFFORT, depth 1", shape=box, style="filled", fillcolor="#F5F5F5"];
+  sem  [label="/video_source/semaforo/compressed\nCompressedImage · JPEG q70\nsub: BEST_EFFORT, depth 1", shape=box, style="filled", fillcolor="#F5F5F5"];
+  sen  [label="/video_source/senales/compressed\nCompressedImage · JPEG q70\nsub: BEST_EFFORT, depth 1", shape=box, style="filled", fillcolor="#F5F5F5"];
+  dsem [label="/semaforo_detectado\nstd_msgs/String · depth 10", shape=box, style="filled", fillcolor="#F5F5F5"];
+  dsen [label="/senal_detectada\nstd_msgs/String · depth 10", shape=box, style="filled", fillcolor="#F5F5F5"];
+  cmd  [label="/cmd_vel\ngeometry_msgs/Twist · depth 10", shape=box, style="filled", fillcolor="#F5F5F5"];
+  dbg1 [label="/vision_debug/compressed\nJPEG q60 · cada 6.º cuadro", shape=box, style="filled,dashed", fillcolor="#FFFFFF"];
+  dbg2 [label="/yolo_debug/compressed", shape=box, style="filled,dashed", fillcolor="#FFFFFF"];
+  dbg3 [label="/yolo_semaforo_debug/compressed", shape=box, style="filled,dashed", fillcolor="#FFFFFF"];
+
+  cam -> raw -> vis;
+  vis -> err -> ctl;
+  vis -> sem -> ys;
+  vis -> sen -> yp;
+  ys -> dsem -> ctl;
+  yp -> dsen -> ctl;
+  ctl -> cmd -> drv;
+  vis -> dbg1 [style=dashed];
+  yp -> dbg2 [style=dashed];
+  ys -> dbg3 [style=dashed];
+}

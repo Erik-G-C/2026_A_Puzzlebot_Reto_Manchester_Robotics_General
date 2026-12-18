@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1010" viewBox="0 0 1600 1010"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect width="1600" height="1010" fill="#ffffff"/>
+<text x="800.0" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1f2937">Arquitectura distribuida: Puzzlebot (Jetson Nano) + PC con GPU</text>
+<rect x="30" y="70" width="1540" height="290" rx="18" fill="#EAF2FB" stroke="#2F6DB5" stroke-width="2.5"/>
+<text x="50" y="100" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#2F6DB5">Puzzlebot · NVIDIA Jetson Nano (2 GB de RAM) + Hackerboard</text>
+<rect x="60" y="170" width="170" height="100" rx="14" fill="#ffffff" stroke="#6B7280" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="145.0" y="214.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">Cámara</text>
+<text x="145.0" y="235.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">640×480 nativa</text>
+<rect x="330" y="140" width="400" height="160" rx="14" fill="#CFE3F7" stroke="#2F6DB5" stroke-width="2"/>
+<text x="530.0" y="193.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">vision_node</text>
+<text x="530.0" y="214.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">line_detecto.py</text>
+<text x="530.0" y="235.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">Seguidor de línea en cada cuadro (~30 Hz)</text>
+<text x="530.0" y="256.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">ROIs laterales: 1 de cada 10 cuadros (~3 Hz)</text>
+<rect x="900" y="140" width="380" height="160" rx="14" fill="#FFE2C2" stroke="#C26A00" stroke-width="2"/>
+<text x="1090.0" y="193.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">controller_node</text>
+<text x="1090.0" y="214.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">controller_node.py</text>
+<text x="1090.0" y="235.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">Máquina de estados + controlador PD</text>
+<text x="1090.0" y="256.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">Temporizador de control: 15 Hz</text>
+<rect x="1380" y="170" width="170" height="100" rx="14" fill="#ffffff" stroke="#6B7280" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1465.0" y="204.25" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">Hackerboard</text>
+<text x="1465.0" y="225.25" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">UART → PWM</text>
+<text x="1465.0" y="246.25" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">encoders</text>
+<line x1="230" y1="220" x2="328" y2="220" stroke="#6B7280" stroke-width="2.2" marker-end="url(#ar)" stroke-dasharray="7 5"/>
+<rect x="220.77" y="185" width="116.46" height="18.3" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="279" y="196.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#111827">/video_source/raw</text>
+<line x1="730" y1="220" x2="898" y2="220" stroke="#2F6DB5" stroke-width="2.2" marker-end="url(#ar)"/>
+<rect x="750.84" y="193" width="126.32" height="35.2" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="814" y="205.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#2F6DB5">/line_error</text>
+<text x="814" y="220.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#2F6DB5">Float32 ∈ [−1, 1]</text>
+<line x1="1280" y1="220" x2="1378" y2="220" stroke="#6B7280" stroke-width="2.2" marker-end="url(#ar)" stroke-dasharray="7 5"/>
+<rect x="1297.16" y="193" width="63.67999999999999" height="35.2" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="1329" y="205.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">/cmd_vel</text>
+<text x="1329" y="220.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">Twist</text>
+<rect x="30" y="520" width="1180" height="300" rx="18" fill="#EAF7EA" stroke="#2E8B3E" stroke-width="2.5"/>
+<text x="50" y="550" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#2E8B3E">PC externa · GPU NVIDIA (inferencia YOLOv8 Nano)</text>
+<rect x="90" y="600" width="440" height="150" rx="14" fill="#CDEFCF" stroke="#2E8B3E" stroke-width="2"/>
+<text x="310.0" y="648.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">yolo_semaforo_node</text>
+<text x="310.0" y="669.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">yolo_semaforo_node.py</text>
+<text x="310.0" y="690.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">Pesos: best_semaforo.pt</text>
+<text x="310.0" y="711.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">Inferencia a 3 Hz · conf = 0.5</text>
+<rect x="650" y="600" width="440" height="150" rx="14" fill="#CDEFCF" stroke="#2E8B3E" stroke-width="2"/>
+<text x="870.0" y="648.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">yolo_pc_node</text>
+<text x="870.0" y="669.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">yolo_pc_node.py</text>
+<text x="870.0" y="690.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">Pesos: best-mix-dataset.pt</text>
+<text x="870.0" y="711.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">Inferencia a 3 Hz · conf = 0.5</text>
+<line x1="380" y1="300" x2="380" y2="598" stroke="#2E8B3E" stroke-width="2.2" marker-end="url(#ar)"/>
+<rect x="388" y="388" width="251.6" height="50.800000000000004" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="392" y="400.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#2E8B3E">/video_source/semaforo/compressed</text>
+<text x="392" y="415.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#2E8B3E">JPEG q70 · franja izquierda 160×480</text>
+<text x="392" y="431.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#2E8B3E">≈ 3 Hz por WiFi (DDS)</text>
+<line x1="690" y1="300" x2="690" y2="598" stroke="#2E8B3E" stroke-width="2.2" marker-end="url(#ar)"/>
+<rect x="698" y="438" width="237.67999999999998" height="50.800000000000004" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="702" y="450.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#2E8B3E">/video_source/senales/compressed</text>
+<text x="702" y="465.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#2E8B3E">JPEG q70 · franja derecha 160×480</text>
+<text x="702" y="481.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#2E8B3E">≈ 3 Hz por WiFi (DDS)</text>
+<polyline points="1090,675 1210,675 1210,300" fill="none" stroke="#C26A00" stroke-width="2.2" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="1218" y="508" width="119.35999999999999" height="35.2" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="1222" y="520.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#C26A00">/senal_detectada</text>
+<text x="1222" y="535.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#C26A00">String</text>
+<polyline points="310,750 310,790 1250,790 1250,300" fill="none" stroke="#C26A00" stroke-width="2.2" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="1258" y="628" width="140.23999999999998" height="35.2" fill="#ffffff" fill-opacity="0.92" rx="4"/>
+<text x="1262" y="640.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#C26A00">/semaforo_detectado</text>
+<text x="1262" y="655.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#C26A00">String</text>
+<rect x="30" y="850" width="1540" height="130" rx="12" fill="#ffffff" stroke="#D1D5DB" stroke-width="1.5"/>
+<text x="50" y="880" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#111827">Leyenda</text>
+<rect x="50" y="896" width="34" height="18" rx="4" fill="#CFE3F7" stroke="#2F6DB5" stroke-width="1.5"/>
+<text x="94" y="911" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111827">Nodo en la Jetson Nano</text>
+<rect x="330" y="896" width="34" height="18" rx="4" fill="#CDEFCF" stroke="#2E8B3E" stroke-width="1.5"/>
+<text x="374" y="911" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111827">Nodo en la PC</text>
+<rect x="540" y="896" width="34" height="18" rx="4" fill="#FFE2C2" stroke="#C26A00" stroke-width="1.5"/>
+<text x="584" y="911" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111827">Controlador / decisión</text>
+<rect x="830" y="896" width="34" height="18" rx="4" fill="#ffffff" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="874" y="911" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111827">Parte del stack del Puzzlebot; no está incluida en este repositorio</text>
+<text x="50" y="948" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#6B7280">Las frecuencias son nominales: se derivan del código y del reporte, no son mediciones propias. Las rutas de los modelos .pt no forman parte del repositorio.</text>
+</svg>

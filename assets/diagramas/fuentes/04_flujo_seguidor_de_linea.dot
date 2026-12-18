@@ -1,0 +1,25 @@
+digraph linea {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=22, labelloc=t, pad=0.4, nodesep=0.5, ranksep=0.45, bgcolor="white",
+         label="Flujo de procesamiento de line_detecto.py (por cada cuadro de /video_source/raw)"];
+  node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#EAF2FB", color="#2F6DB5", penwidth=1.3, margin="0.2,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=10, penwidth=1.2];
+
+  a [label="Imagen BGR (cv_bridge) y rotación de 180°"];
+  b [label="Cada 10.º cuadro: reescala a 640×480\nfranja izquierda 160 px · franja derecha 160 px\nJPEG calidad 70 → 2 tópicos comprimidos (≈3 Hz)", fillcolor="#CDEFCF", color="#2E8B3E"];
+  c [label="Reescala a 320×240 · recorte de la mitad inferior\nROI de 320×120 px · brillo × 0.85"];
+  d [label="Gris → GaussianBlur 3×3 → realce (kernel 3×3, centro 9)"];
+  e [label="Umbral binario inverso (100) → apertura 3×3\nse anulan 5 px en cada borde lateral"];
+  f [label="¿≥ 3 contornos de área > 40 px?", shape=diamond, style=filled, fillcolor="#FFF6D6", color="#B38600", margin="0.1,0.08"];
+  g [label="Intersección: la búsqueda parte del\ncentro de la imagen"];
+  h [label="6 ventanas de 20 px (de abajo hacia arriba)\ncentroide por momentos dentro de un límite lateral\n65 · 55 · 50+7i (máx. 85) px; las superiores\nanticipan la curva con 0.75 × pendiente previa"];
+  i [label="Ventana vacía: recuperación hacia el centro (±95 px)\nen la base, o punto virtual (0.5 × pendiente)\nen las ventanas intermedias"];
+  j [label="Promedio ponderado de los puntos (pesos 1…n)\nerror = (x̄ − 160) / 160 ∈ [−1, 1]\n×1.15 si |error| > 0.15 (fuera de intersección)"];
+  k [label="Sin puntos: mantiene el error previo si |e| > 0.25\nde lo contrario lo amortigua × 0.85 por cuadro", fillcolor="#F8D0D0", color="#B22222"];
+  l [label="Publica /line_error (Float32)\nCada 6.º cuadro: imagen de depuración JPEG q60", fillcolor="#FFE2C2", color="#C26A00"];
+
+  a -> b; a -> c; c -> d -> e -> f;
+  f -> g [label="sí"]; f -> h [label="no"]; g -> h;
+  h -> i [label="si falta contorno"]; h -> j [label="con puntos"]; i -> j;
+  h -> k [label="sin puntos"];
+  j -> l; k -> l;
+}
