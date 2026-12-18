@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.pt
+*.onnx
+*.engine
+datasets/
+rosbags/
+.venv/
+.DS_Store
+Thumbs.db
+
+# Pesos entrenados que sí se versionan (son pequeños)
+!training/**/*.pt
+!training/**/*.onnx
